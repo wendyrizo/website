@@ -2,6 +2,8 @@
 import '../styles/global.css'
 import Nav from '../components/Nav.astro'
 import Header from '../components/Header.astro'
+
+const { title } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,7 +14,10 @@ import Header from '../components/Header.astro'
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>Wendy Rizo | Computer Engineer</title>
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body class="max-w-5xl min-h-screen mx-auto px-6 py-8 text-gray-700 leading-relaxed">
     <Header />
@@ -26,10 +31,16 @@ import Header from '../components/Header.astro'
 </html>
 
 <style is:global>
+    ::selection {
+        background-color: #000080;
+        color: #ffffff;
+    }
+
     html,
     body {
         width: 100%;
         height: 100%;
+        font-family: "Geist Mono", monospace;
     }
 
     a {

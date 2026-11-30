@@ -1,28 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+
+const books = await getCollection("books");
+
+const quotes = books.flatMap((book) =>
+    book.data.quotes.map((quote) => ({
+        text: quote.text,
+        author: book.data.author,
+        obra: book.data.title,
+    }))
+);
+
+const randomQuote = quotes.length ? quotes[Math.floor(Math.random() * quotes.length)] : null;
+---
+
 <figure class="p-4 my-4 border-s-4 border-gray-300">
     <blockquote>
-        <p id="texto-cita"></p>
+        <p>{randomQuote?.text ?? "No quotes available."}</p>
     </blockquote>
     <figcaption>
-        — <span id="autor-cita"></span>, <cite id="obra-cita"></cite>
+        — <span>{randomQuote?.author}</span>, <cite>{randomQuote?.obra}</cite>
     </figcaption>
 </figure>
 
-<script>
-    import { quotes } from "../data/quotes";
-
-    const randomQuote = () => {
-    const cita = quotes[Math.floor(Math.random() * quotes.length)];
-
-    const text = document.querySelector("#texto-cita");
-    const author = document.querySelector("#autor-cita");
-    const obra = document.querySelector("#obra-cita");
-
-    if (text && author && obra) {
-        text.textContent = cita.text;
-        author.textContent = cita.author;
-        obra.textContent = cita.obra;
-        }
-    };
-
-    randomQuote();
-</script>
