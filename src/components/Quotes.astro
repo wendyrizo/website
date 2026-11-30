@@ -1,0 +1,28 @@
+<figure class="p-4 my-4 border-s-4 border-gray-300">
+    <blockquote>
+        <p id="texto-cita"></p>
+    </blockquote>
+    <figcaption>
+        — <span id="autor-cita"></span>, <cite id="obra-cita"></cite>
+    </figcaption>
+</figure>
+
+<script>
+    import { quotes } from "../data/quotes";
+
+    const randomQuote = () => {
+    const cita = quotes[Math.floor(Math.random() * quotes.length)];
+
+    const text = document.querySelector("#texto-cita");
+    const author = document.querySelector("#autor-cita");
+    const obra = document.querySelector("#obra-cita");
+
+    if (text && author && obra) {
+        text.textContent = cita.text;
+        author.textContent = cita.author;
+        obra.textContent = cita.obra;
+        }
+    };
+
+    randomQuote();
+</script>
