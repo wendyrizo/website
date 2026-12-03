@@ -20,13 +20,13 @@ function formatDate(date?: Date): string {
 }
 ---
 <Layout title="Wendy Rizo | Books">
-    <h2 class="text-lg">About reading...</h2>
+    <h1 class="text-lg mb-2">About reading...</h1>
     <p>After a while, I’ve started reading again, trying to be consistent. If you have any recommendations,
     please feel free to share them via email; I’d love to check them out.</p>
     <section class="mt-4">
         {sortBooks.map((book) => (
             <article class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                <h3>{book.data.title}</h3>
+                <h2>{book.data.title}</h2>
                 <p class="hidden md:block">{book.data.author}</p>
                 <p>{formatDate(book.data.finished)}</p>
                 <p class="hidden md:block">{book.data.rating ?? '-'}</p>
