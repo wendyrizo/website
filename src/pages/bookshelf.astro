@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const books = await getCollection("books");
+
+const sortBooks = books.sort((a, b) => {
+    const dateA = a.data.finished?.getTime() ?? 0;
+    const dateB = b.data.finished?.getTime() ?? 0;
+
+    return dateB - dateA;
+});
+
+function formatDate(date?: Date): string {
+    if (!date) return '-';
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    return `${year}.${month}.${day}`;
+}
+---
+<Layout title="Wendy Rizo | Books">
+    <h2 class="text-lg">About reading...</h2>
+    <p>After a while, I’ve started reading again, trying to be consistent. If you have any recommendations,
+    please feel free to share them via email; I’d love to check them out.</p>
+    <section class="mt-4">
+        {sortBooks.map((book) => (
+            <article class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <h3>{book.data.title}</h3>
+                <p class="hidden md:block">{book.data.author}</p>
+                <p>{formatDate(book.data.finished)}</p>
+                <p class="hidden md:block">{book.data.rating ?? '-'}</p>
+            </article>
+        ))}
+    </section>
+</Layout>
